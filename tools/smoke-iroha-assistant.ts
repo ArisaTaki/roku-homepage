@@ -45,6 +45,17 @@ const local = await askIroha("Hermes-Yachiyo?");
 assert(local.runtimeLabel === "LOCAL KB", "local client should use LOCAL KB without endpoint");
 assert(local.source === "Hermes-Yachiyo", "local client should match Hermes-Yachiyo");
 
+for (const [question, expectedText] of [
+  ["Where can I watch Kaguya Meshi?", "style test"],
+  ["B 站有哪些动画作品？", "风格测试"],
+  ["輝夜メシはどこで観られますか？", "超かぐやメシ！"],
+]) {
+  const animation = await askIroha(question);
+  assert(animation.matchedEntries[0]?.id === "ai-animation", "short-film questions should reach the screening room");
+  assert(animation.text.includes(expectedText) && animation.text.includes("Remotion") && animation.text.includes("零食挑选！"), "screening room answer should cover the episode and production material in the visitor's language");
+  assert(animation.links?.some((link) => link.href === "#work-ai-animation"), "animation answer should link to the curated screening room");
+}
+
 const tsukuyomi = await askIroha("Can I install the Tsukuyomi Obsidian theme from the theme manager?");
 assert(tsukuyomi.source === "Tsukuyomi (Obsidian theme)", "Tsukuyomi question should not be shadowed by the generic guide");
 assert(tsukuyomi.text.includes(tsukuyomiRelease.version), "Tsukuyomi answer should report the bundled release version");
@@ -100,6 +111,7 @@ assert(serverGreeting.body.source === "Iroha greeting", "server greeting should 
 
 const links = await askIroha("All links?");
 assert(links.source === "irop links", "all-links answer should identify irop links");
+assert(links.links?.some((link) => link.href === "https://space.bilibili.com/54045630"), "public links should include YanaChann’s Bilibili profile");
 assert(Array.isArray(links.links) && links.links.length >= 5, "all-links answer should return public profile links");
 
 const stack = await askIroha("技术栈有哪些?");

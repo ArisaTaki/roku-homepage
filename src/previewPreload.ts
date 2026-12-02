@@ -17,6 +17,7 @@ export const loadShaderReplay = sharedImport(() => import("./ShaderRemotionDemo"
 export const loadTsukuyomiThemePreview = sharedImport(() => import("./TsukuyomiThemePreview"));
 
 const previewImages: Partial<Record<WorkId, readonly string[]>> = {
+  "ai-animation": ["/assets/animation/kaguya-meshi-03.webp"],
   "hermes-yachiyo": [
     "/assets/hermes/logo.png",
     "/assets/hermes/yachiyo-default.jpg",
@@ -132,10 +133,11 @@ export const prepareInitialScreen = sharedImport(async (): Promise<void> => {
       fonts.load('400 16px "Diana Inter"', "irop.one"),
     ] : []),
     // Respect explicit data saving while still preparing the visible first screen.
-    ...(dataLimited ? [] : [preloadWorkPreview("hermes-yachiyo")]),
+    ...(dataLimited ? [] : [preloadWorkPreview("ai-animation")]),
   ]);
   if (!dataLimited) {
     const remaining = [
+      () => preloadWorkPreview("hermes-yachiyo"),
       () => preloadWorkPreview("gallery"),
       () => preloadWorkPreview("shader"),
       () => preloadWorkPreview("blog"),
@@ -164,6 +166,7 @@ export const prepareInitialScreen = sharedImport(async (): Promise<void> => {
 });
 
 const workOrder: WorkId[] = [
+  "ai-animation",
   "hermes-yachiyo", "nature-live2d", "tsukuyomi", "blog", "gallery", "shader",
   "ranlu", "jingang-guild", "yki-video-generator", "naiwa-yuushiya", "reflex-labs",
 ];

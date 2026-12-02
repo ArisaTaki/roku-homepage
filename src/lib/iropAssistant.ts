@@ -138,26 +138,26 @@ function guideText(language: QuestionLanguage): string {
 
 function projectsGuideText(language: QuestionLanguage): string {
   if (language === "ja") {
-    return "ゲームなら色塗りパズルの染路と戦略カードゲームの晶港商会、創作ツールならベータ版の YKI Video Generator があります。Hermes-Yachiyo、nature-live2d、Tsukuyomi、WebGL Shader の展示も見られます。奶蛙と、音声・カバー制作ツールの Reflex Labs は開発中です。";
+    return "上映室では、YanaChann 名義で Bilibili に公開している短編アニメ『超かぐやメシ！』を観られます。ゲームなら色塗りパズルの染路と戦略カードゲームの晶港商会、創作ツールならベータ版の YKI Video Generator があります。Hermes-Yachiyo、nature-live2d、Tsukuyomi、WebGL Shader の展示も見られます。奶蛙と、音声・カバー制作ツールの Reflex Labs は開発中です。";
   }
 
   if (language === "zh") {
-    return "想玩游戏可以先看染路和晶港商会：一个是色彩解谜，一个是宝石策略卡牌。创作工具有测试版的 YKI 视频生成器；原有作品还有 Hermes-Yachiyo、nature-live2d、Tsukuyomi 和 WebGL Shader。奶蛙与录音、封面创作工具 Reflex Labs 仍在完善中。";
+    return "想看动画可以从放映室的《辉夜饭》开始，八六用 YanaChann 这个名字在 B 站发布短片。想玩游戏可以先看染路和晶港商会：一个是色彩解谜，一个是宝石策略卡牌。创作工具有测试版的 YKI 视频生成器；原有作品还有 Hermes-Yachiyo、nature-live2d、Tsukuyomi 和 WebGL Shader。奶蛙与录音、封面创作工具 Reflex Labs 仍在完善中。";
   }
 
-  return "Start with Ranlu for color puzzles, Crystal Harbor Guild for strategy cards, or the beta YKI Video Generator for local video creation. The portfolio also includes Hermes-Yachiyo, nature-live2d, Tsukuyomi and WebGL Shader experiments. Naiwa and the audio/cover workbench Reflex Labs are still in development.";
+  return "The screening room features Kaguya Meshi, the animated shorts HacchiRoku posts on Bilibili as YanaChann. Try Ranlu for color puzzles, Crystal Harbor Guild for strategy cards, or the beta YKI Video Generator for local video creation. The portfolio also includes Hermes-Yachiyo, nature-live2d, Tsukuyomi and WebGL Shader experiments. Naiwa and the audio/cover workbench Reflex Labs are still in development.";
 }
 
 function linksGuideText(language: QuestionLanguage): string {
   if (language === "ja") {
-    return "公開リンクは、GitHub、blog.irop.one、images.irop.one、shader.irop.one、それから連絡用の me@irop.one です。";
+    return "公開リンクは、GitHub、blog.irop.one、images.irop.one、shader.irop.one、Bilibili の YanaChann、それから連絡用の me@irop.one です。";
   }
 
   if (language === "zh") {
-    return "公开入口包括 GitHub、blog.irop.one、images.irop.one、shader.irop.one，以及联系邮箱 me@irop.one。";
+    return "公开入口包括 GitHub、blog.irop.one、images.irop.one、shader.irop.one、B 站的 YanaChann，以及联系邮箱 me@irop.one。";
   }
 
-  return "Useful irop links: GitHub, blog.irop.one, images.irop.one, shader.irop.one and me@irop.one.";
+  return "You can find HacchiRoku on GitHub, blog.irop.one, images.irop.one, shader.irop.one and Bilibili (YanaChann), or email me@irop.one.";
 }
 
 function localizedEntryAnswer(entry: KnowledgeEntry, language: QuestionLanguage): string {
@@ -165,6 +165,8 @@ function localizedEntryAnswer(entry: KnowledgeEntry, language: QuestionLanguage)
 
   const localized: Partial<Record<QuestionLanguage, Record<string, string>>> = {
     zh: {
+      "ai-animation":
+        "八六以 YanaChann 的名字在 B 站发布 AI 二创动画。想看正片，可以从《辉夜饭-03：零食挑选！》开始。放映室还收录了 Astra 6.2 与 Remotion 的制作解析，以及两条 MiniMax H3 投稿：《超辉夜饭03话片段展示》和《超辉夜姬风格测试》。",
       ranlu:
         "染路（Ranlu）是一个有 500 关的色彩解谜游戏：在有限步数里合并相邻色块，把颜色铺满棋盘。支持撤销、提示、星级评价与本地进度保存，项目详情页可以试玩。",
       "jingang-guild":
@@ -197,6 +199,8 @@ function localizedEntryAnswer(entry: KnowledgeEntry, language: QuestionLanguage)
       contact: "最适合公开联系八六的方式是邮件：me@irop.one。GitHub 和博客入口也在站点里。",
     },
     ja: {
+      "ai-animation":
+        "八六は YanaChann 名義で AI を使った二次創作アニメを Bilibili に公開しています。上映室では『超かぐやメシ！』第03話『零食挑选！』の本編、Astra 6.2 と Remotion を使った制作解説、MiniMax H3 による第03話の抜粋と映像スタイルのテストを観られます。",
       ranlu:
         "染路（Ranlu）は全500面の色塗りパズルです。限られた手数で隣接する色の領域をつなぎ、盤面を埋めていきます。取り消し、ヒント、星評価、ローカル進捗保存に対応し、作品ページで試遊できます。",
       "jingang-guild":
@@ -311,6 +315,7 @@ function answerIntent(question: string, normalizedQuestion: string): AssistantAn
   }
 
   const namedProjectPatterns: Array<[string, RegExp]> = [
+    ["ai-animation", /yanachann|辉夜饭|かぐやメシ|輝夜メシ|kaguya meshi|零食挑选|超辉夜姬风格测试|astra 6\.2.{0,10}remotion|AI[ -]*(?:动画短片|アニメ短編|animated shorts?|animation shorts?)|(?:bilibili|b\s*站).{0,12}(?:作品|短片|动画|shorts)/i],
     ["ranlu", /\branlu\b|染路/i],
     ["jingang-guild", /\bjingang\b|crystal harbor|晶港/i],
     ["naiwa-yuushiya", /\bnaiwa\b|\byuushiya\b|奶蛙|勇者/i],

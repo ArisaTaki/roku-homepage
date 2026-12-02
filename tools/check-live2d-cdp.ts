@@ -52,11 +52,6 @@ type VisibleShellRect = {
   webgl: boolean;
 };
 
-type ScrollInfo = {
-  projectTop: number;
-  maxScroll: number;
-};
-
 const DEBUG_PORT = process.argv[2] ?? "9249";
 const TARGET_URL = process.argv[3] ?? "http://127.0.0.1:5173/#project";
 const DEBUG_URL = `http://127.0.0.1:${DEBUG_PORT}/json/list`;
@@ -221,24 +216,10 @@ async function getVisibleNatureShellRect(): Promise<VisibleShellRect | null> {
   return result.result.value;
 }
 
-const scrollInfo = await cdp<CdpEvaluateResult<ScrollInfo | null>>("Runtime.evaluate", {
-  expression: `
-    (() => {
-      const section = document.querySelector('#project');
-      return {
-        projectTop: section?.offsetTop ?? 0,
-        maxScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-      };
-    })()
-  `,
-  returnByValue: true,
-});
-
 let rect: VisibleShellRect | null = null;
-const { projectTop, maxScroll } = scrollInfo.result.value ?? { projectTop: 0, maxScroll: 0 };
-for (const offset of [1200, 1800, 2400, 3000, 3600, 4200, 5000]) {
+for (let attempt = 0; attempt < 10; attempt += 1) {
   await cdp("Runtime.evaluate", {
-    expression: `window.scrollTo(0, ${Math.min(maxScroll, projectTop + offset)});`,
+    expression: `document.getElementById("work-nature-live2d")?.scrollIntoView({ block: "start", behavior: "instant" });`,
   });
   await wait(520);
   rect = await getVisibleNatureShellRect();

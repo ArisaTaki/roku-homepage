@@ -2,6 +2,7 @@ import {
   Bot,
   BookOpen,
   FileText,
+  Film,
   Clapperboard,
   Gem,
   Layers3,
@@ -27,6 +28,7 @@ import {
 } from "./i18n";
 import { waitForInitialAppReady, type InitialAppReadiness } from "./bootReadiness";
 import { usePreparedPreviewImage } from "./usePreparedPreviewImage";
+import { AnimationShowcase } from "./AnimationShowcase";
 import { FestivalArtwork } from "./FestivalArtwork";
 import { ProjectShowcase } from "./ProjectShowcase";
 import projectReleaseData from "./data/project-releases.json";
@@ -121,79 +123,85 @@ type LightFish = {
 
 const workShells: WorkBase[] = [
   {
+    id: "ai-animation",
+    width: 720,
+    left: 1500,
+  },
+  {
     id: "hermes-yachiyo",
     href: "https://github.com/kuguya-AI-app-develop/Hermes-Yachiyo",
     visual: "visual-hermes",
     width: 620,
-    left: 1500,
+    left: 2540,
   },
   {
     id: "nature-live2d",
     href: "https://www.npmjs.com/package/@kuguya-ai/nature-live2d",
     visual: "visual-live2d",
     width: 620,
-    left: 2440,
+    left: 3480,
   },
   {
     id: "tsukuyomi",
     href: "/previews/tsukuyomi/index.html",
     visual: "visual-tsukuyomi",
     width: 540,
-    left: 3290,
+    left: 4330,
   },
   {
     id: "blog",
     href: "https://blog.irop.one/",
     image: "/assets/screenshots/blog-irop.png",
     width: 640,
-    left: 4150,
+    left: 5190,
   },
   {
     id: "gallery",
     href: "https://images.irop.one/",
     visual: "visual-gallery",
     width: 594,
-    left: 5110,
+    left: 6150,
   },
   {
     id: "shader",
     href: "https://shader.irop.one/",
     visual: "visual-shader",
     width: 580,
-    left: 6030,
+    left: 7070,
   },
   {
     id: "ranlu",
     href: "/previews/ranlu/index.html",
     width: 620,
-    left: 6970,
+    left: 8010,
   },
   {
     id: "jingang-guild",
     href: "/previews/jingang-guild/index.html",
     width: 620,
-    left: 7910,
+    left: 8950,
   },
   {
     id: "yki-video-generator",
     href: "https://github.com/kuguya-AI-app-develop/YKI-video-generator",
     width: 620,
-    left: 8850,
+    left: 9890,
   },
   {
     id: "naiwa-yuushiya",
     href: "/previews/naiwa-yuushiya/index.html",
     width: 620,
-    left: 9790,
+    left: 10830,
   },
   {
     id: "reflex-labs",
     width: 620,
-    left: 10730,
+    left: 11770,
   },
 ];
 
 const workNavIcons: Record<WorkId, LucideIcon> = {
+  "ai-animation": Film,
   "hermes-yachiyo": Bot,
   "nature-live2d": ScanFace,
   tsukuyomi: BookOpen,
@@ -1221,6 +1229,10 @@ function WorkVisual({
   locale: Locale;
   playing?: boolean;
 }) {
+  if (work.id === "ai-animation") {
+    return <AnimationShowcase locale={locale} />;
+  }
+
   if (work.image) {
     return <PreparedWorkImage work={work} />;
   }
@@ -1296,7 +1308,7 @@ const DesktopWorkCard = memo(function DesktopWorkCard({
       data-work-id={work.id}
       data-exhibit-number={String(index + 1).padStart(2, "0")}
       href={href}
-      tabIndex={href ? undefined : 0}
+      tabIndex={href || work.id === "ai-animation" ? undefined : 0}
       style={{ left: `${work.left}px`, width: `${work.width}px` }}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}

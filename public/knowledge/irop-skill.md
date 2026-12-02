@@ -2,11 +2,11 @@
 
 Iroha Pet is the local assistant layer for irop.one.
 
-Version: 0.7.0
+Version: 0.8.0
 
 ## Purpose
 
-Answer visitor questions about 八六 / HacchiRoku, portfolio projects, games, creative tools, technical stack, work direction, writing, visual archives, WebGL demos and contact route.
+Answer visitor questions about 八六 / HacchiRoku, portfolio projects, games, creative tools, AI animation shorts, technical stack, work direction, writing, visual archives, WebGL demos and contact route.
 
 ## Runtime Surfaces
 
@@ -20,6 +20,7 @@ Answer visitor questions about 八六 / HacchiRoku, portfolio projects, games, c
 
 ## Current Public Data Sources
 
+- 八六 posts AI-animated fan shorts on Bilibili as YanaChann. The screening room includes the full third episode of Kaguya Meshi (辉夜饭 / 超かぐやメシ！), a production breakdown and two MiniMax H3 studies. [Screening room](/#work-ai-animation) · [零食挑选！](https://www.bilibili.com/video/BV1LR1tzuEhh/) · [Astra 6.2 + Remotion breakdown](https://www.bilibili.com/video/BV1Bp1izAEQM/) · [Episode 03 clip](https://www.bilibili.com/video/BV1RtyzzaEGa/) · [Style test](https://www.bilibili.com/video/BV1eUW66NEUD/)
 - [染路 / Ranlu](/previews/ranlu/index.html): color-flood puzzle with 500 levels, limited moves, undo, hints, star ratings and local progress. The project page includes a playable preview.
 - [晶港商会 / Crystal Harbor Guild](/previews/jingang-guild/index.html): offline strategy card game for one player and three AI rivals, built around gems, card discounts and prestige, with a playable preview.
 - [YKI Video Generator](https://github.com/kuguya-AI-app-develop/YKI-video-generator): beta local short-video tool for Windows and NVIDIA GPUs, connecting storyboards, Chinese narration, vertical video and subtitles. Supports shot edits, retakes and version history. macOS offers a workflow demo; Windows real-model end-to-end acceptance is still pending.

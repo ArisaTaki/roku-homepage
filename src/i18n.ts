@@ -21,6 +21,7 @@ export function isLocale(value: string | null): value is Locale {
 }
 
 export type WorkId =
+  | "ai-animation"
   | "hermes-yachiyo"
   | "nature-live2d"
   | "ranlu"
@@ -42,6 +43,11 @@ export type WorkCopy = {
 
 export const workCopies: Record<Locale, Record<WorkId, WorkCopy>> = {
   en: {
+    "ai-animation": {
+      title: "YanaChann’s Animation Room",
+      description: "Pick out snacks with the cast of Kaguya Meshi, go behind the scenes with Astra 6.2 and Remotion, or watch the two MiniMax H3 studies.",
+      meta: "AI Animation, Fan Shorts, Bilibili",
+    },
     ranlu: {
       title: "Ranlu · Color the Path",
       description: "A color-flood puzzle with 500 levels. Merge neighboring colors within the move limit and find a path across the board.",
@@ -102,6 +108,11 @@ export const workCopies: Record<Locale, Record<WorkId, WorkCopy>> = {
     },
   },
   zh: {
+    "ai-animation": {
+      title: "YanaChann 的 AI 动画放映室",
+      description: "跟着《辉夜饭》第 03 话一起挑零食，再去幕后看看 Astra 6.2 和 Remotion 怎么做视频。另两条是用 Minimax H3 做的第 03 话片段和超辉夜姬风格测试。",
+      meta: "AI 动画, 同人短片, 哔哩哔哩",
+    },
     ranlu: {
       title: "染路 · Ranlu",
       description: "在有限步数里连接相邻色块，让颜色铺满棋盘。500 个关卡，配合撤销与提示，慢慢找到自己的解法。",
@@ -162,6 +173,11 @@ export const workCopies: Record<Locale, Record<WorkId, WorkCopy>> = {
     },
   },
   ja: {
+    "ai-animation": {
+      title: "YanaChann の AI アニメ上映室",
+      description: "『超かぐやメシ！』第03話でみんなとおやつを選んだら、Astra 6.2 と Remotion を使った映像制作の舞台裏へ。MiniMax H3 で作った第03話のワンシーンと作画スタイルのテストも見られます。",
+      meta: "AI アニメ, 二次創作, Bilibili",
+    },
     ranlu: {
       title: "染路 · Ranlu",
       description: "限られた手数で隣り合う色をつなぐ、全500面の色塗りパズル。取り消しとヒントで、自分なりの解き方を探せます。",
@@ -245,8 +261,8 @@ export const uiCopy = {
       exploreHint: "Scroll or click to explore",
       indexAria: "Exhibition navigation",
       prologue: "Prologue",
-      intro: ["Games, AI and creative tools,", "character interfaces, WebGL,", "and a few small experiments."],
-      mobileIntro: ["Games, AI and creative tools,", "Live2D, WebGL sketches", "and small interface studies."],
+      intro: ["AI animation, games and creative tools,", "character interfaces, WebGL,", "and a few small experiments."],
+      mobileIntro: ["AI animation, games and creative tools,", "Live2D, WebGL sketches", "and small interface studies."],
       thisWay: ["Exhibition", "this way"],
       stageAria: "irop.one project exhibition",
     },
@@ -335,8 +351,8 @@ export const uiCopy = {
       exploreHint: "滚动或点击，开始探索",
       indexAria: "展览导航",
       prologue: "序章",
-      intro: ["做一点游戏与创作工具，", "也做 AI、角色界面、", "WebGL 和图像实验。"],
-      mobileIntro: ["游戏、AI 与创作工具，", "Live2D、WebGL 草图", "和一些小界面实验。"],
+      intro: ["做一些 AI 动画短片，", "也做游戏、创作工具、角色界面，", "还有 WebGL 和图像实验。"],
+      mobileIntro: ["AI 动画短片、游戏与创作工具，", "Live2D、WebGL 草图", "和一些小界面实验。"],
       thisWay: ["展览", "往这边"],
       stageAria: "irop.one 项目展览",
     },
@@ -421,8 +437,8 @@ export const uiCopy = {
       exploreHint: "スクロールかクリックで、展示へ",
       indexAria: "展示ナビゲーション",
       prologue: "プロローグ",
-      intro: ["ゲームと創作ツール、", "AI、キャラクター UI、", "WebGL の小さな展示室。"],
-      mobileIntro: ["ゲーム、AI と創作ツール、", "Live2D、WebGL スケッチ、", "そして小さな UI 実験。"],
+      intro: ["AI アニメ、ゲームと創作ツール、", "キャラクター UI、WebGL を集めた", "小さな展示室です。"],
+      mobileIntro: ["AI アニメ、ゲームと創作ツール、", "Live2D、WebGL スケッチ、", "そして小さな UI 実験。"],
       thisWay: ["展示は", "こちら"],
       stageAria: "irop.one プロジェクト展示",
     },

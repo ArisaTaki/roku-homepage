@@ -181,6 +181,7 @@
 .mini-logo { top: 35px; }
 
 .work-card, .mobile-work { --work-accent: var(--festival-cyan); isolation: isolate; }
+[data-work-id="ai-animation"] { --work-accent: #ffae94; }
 [data-work-id="nature-live2d"] { --work-accent: var(--festival-red); }
 [data-work-id="tsukuyomi"] { --work-accent: #a9b8dc; }
 [data-work-id="blog"] { --work-accent: #cbbaf9; }

@@ -1,11 +1,11 @@
 {
   "name": "irop-portal-skill",
-  "version": "0.7.0",
-  "updatedAt": "2026-09-26",
+  "version": "0.8.0",
+  "updatedAt": "2026-12-02",
   "owner": "八六 / HacchiRoku",
   "contact": "me@irop.one",
   "runtime": "local retrieval with optional Kimi K3 server assistant endpoint",
-  "description": "A public portfolio knowledge base used by the Iroha pixel pet on irop.one, including games, creative tools and Tsukuyomi theme facts.",
+  "description": "A public portfolio knowledge base used by the Iroha pixel pet on irop.one, including games, creative tools, YanaChann's AI animation shorts and Tsukuyomi theme facts.",
   "apiContract": "/knowledge/irop-assistant-api.md",
   "serverlessEndpoint": "/api/iroha-assistant",
   "optionalFrontendEnv": "VITE_IROP_ASSISTANT_ENDPOINT",
@@ -17,6 +17,12 @@
     "Naiwa and Reflex Labs are still in development. YKI Video Generator is a beta; its Windows real-model workflow has not completed end-to-end acceptance. Do not promise public online room services or unpublished downloads."
   ],
   "entries": [
+    {
+      "id": "ai-animation",
+      "title": "YanaChann · AI animation shorts",
+      "type": "project",
+      "href": "#work-ai-animation"
+    },
     {
       "id": "ranlu",
       "title": "染路 · Ranlu",

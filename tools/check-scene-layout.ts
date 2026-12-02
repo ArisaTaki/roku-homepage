@@ -9,10 +9,10 @@ const displays = [
   [3440, 1440], [3840, 2160],
 ] as const;
 const projects = [
-  [1500, 620], [2440, 620], [3290, 540],
-  [4150, 640], [5110, 594], [6030, 580],
-  [6970, 620], [7910, 620], [8850, 620],
-  [9790, 620], [10730, 620],
+  [1500, 720], [2540, 620], [3480, 620],
+  [4330, 540], [5190, 640], [6150, 594],
+  [7070, 580], [8010, 620], [8950, 620],
+  [9890, 620], [10830, 620], [11770, 620],
 ] as const;
 const finalProject = projects[projects.length - 1];
 const lastWork = { left: finalProject[0], width: finalProject[1] };
@@ -31,7 +31,7 @@ test("the opening fills its intended viewport without exposing the first project
   }
 });
 
-test("all eleven project links and the final stop stay centered after resize", () => {
+test("all project links and the final stop stay centered after resize", () => {
   for (const [width, height] of displays) {
     const layout = getSceneLayout(width, height, lastWork);
     let previousProgress = -1;

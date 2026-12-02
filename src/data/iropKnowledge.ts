@@ -55,6 +55,7 @@ export const iropProfile = {
     { label: "Blog", href: "https://blog.irop.one/" },
     { label: "Gallery", href: "https://images.irop.one/" },
     { label: "Shader", href: "https://shader.irop.one/" },
+    { label: "YanaChann · Bilibili", href: "https://space.bilibili.com/54045630" },
     { label: "Email", href: "mailto:me@irop.one" },
   ],
 } satisfies IropProfile;
@@ -68,13 +69,13 @@ export const starterQuestions = [
 
 export const assistantSkill = {
   name: "irop-portal-skill",
-  version: "0.7.0",
+  version: "0.8.0",
   runtime: "local retrieval with an optional OpenAI-compatible server assistant endpoint",
   specHref: "/knowledge/irop-skill.md",
   manifestHref: "/knowledge/irop-skill.json",
   apiHref: "/knowledge/irop-assistant-api.md",
   role:
-    "Answer visitor questions about 八六 / HacchiRoku, portfolio projects including games, creative tools and the Tsukuyomi Obsidian theme, writing, visual archives, WebGL demos, collaboration fit and contact routes from the local curated knowledge base.",
+    "Answer visitor questions about 八六 / HacchiRoku, portfolio projects including games, creative tools, AI animation shorts and the Tsukuyomi Obsidian theme, writing, visual archives, WebGL demos, collaboration fit and contact routes from the local curated knowledge base.",
   style:
     "Be concise, cute, friendly and factual. Follow the visitor's language when possible. If the visitor asks for something private or unknown, gently refuse or say it is not in the public notes.",
   boundaries:
@@ -86,7 +87,7 @@ export const assistantSkill = {
     "Public project, game, creative-tool and Tsukuyomi theme explainers",
     "Technology stack and collaboration direction",
     "Public career and experience summary",
-    "Blog, gallery and shader navigation",
+    "Blog, gallery, shader and Bilibili navigation",
     "Sensitive-question refusal",
     "Optional Kimi K3-backed answer generation",
   ],
@@ -96,7 +97,7 @@ export const knowledgeCollections: KnowledgeCollection[] = [
   {
     label: "Projects",
     accent: "cyan",
-    entryIds: ["ranlu", "jingang-guild", "yki-video-generator", "hermes-yachiyo", "nature-live2d", "shader", "tsukuyomi", "naiwa-yuushiya", "reflex-labs"],
+    entryIds: ["ai-animation", "ranlu", "jingang-guild", "yki-video-generator", "hermes-yachiyo", "nature-live2d", "shader", "tsukuyomi", "naiwa-yuushiya", "reflex-labs"],
   },
   {
     label: "Places",
@@ -111,6 +112,16 @@ export const knowledgeCollections: KnowledgeCollection[] = [
 ];
 
 export const knowledgeEntries: KnowledgeEntry[] = [
+  {
+    id: "ai-animation",
+    title: "YanaChann · AI animation shorts",
+    type: "project",
+    href: "#work-ai-animation",
+    visibility: "public",
+    keywords: ["YanaChann", "Bilibili", "B站", "哔哩哔哩", "AI animation", "animated shorts", "AI动画", "短片", "辉夜饭", "零食挑选", "Astra 6.2", "Remotion", "Minimax H3", "片段展示", "风格测试", "Kaguya Meshi", "ビリビリ", "AIアニメ", "超かぐやメシ！", "かぐやメシ", "輝夜メシ"],
+    answer:
+      "HacchiRoku posts on Bilibili as YanaChann. Watch Kaguya Meshi episode 03 (零食挑选！), see how a video was made with Astra 6.2 and Remotion, or explore two MiniMax H3 studies: a clip from episode 03 and an animation style test.",
+  },
   {
     id: "ranlu",
     title: "染路 · Ranlu",

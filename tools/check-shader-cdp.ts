@@ -42,11 +42,6 @@ type VisibleShellRect = {
   className: string;
 };
 
-type ScrollInfo = {
-  projectTop: number;
-  maxScroll: number;
-};
-
 type DomRectSnapshot = {
   x: number;
   y: number;
@@ -175,19 +170,6 @@ await cdp("Page.bringToFront");
 await cdp("Page.navigate", { url: TARGET_URL });
 await wait(2200);
 
-const scrollInfo = await cdp<CdpEvaluateResult<ScrollInfo | null>>("Runtime.evaluate", {
-  expression: `
-    (() => {
-      const section = document.querySelector('#project');
-      return {
-        projectTop: section?.offsetTop ?? 0,
-        maxScroll: Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-      };
-    })()
-  `,
-  returnByValue: true,
-});
-
 async function getVisibleShaderRect(): Promise<VisibleShellRect | null> {
   const result = await cdp<CdpEvaluateResult<VisibleShellRect | null>>("Runtime.evaluate", {
     expression: `
@@ -217,20 +199,9 @@ async function getVisibleShaderRect(): Promise<VisibleShellRect | null> {
 }
 
 let rect: VisibleShellRect | null = null;
-const { projectTop, maxScroll } = scrollInfo.result.value ?? { projectTop: 0, maxScroll: 0 };
-for (const offset of [6200, 7000, 7800, 8600, 9400, 10200, 11000]) {
+for (let attempt = 0; attempt < 10; attempt += 1) {
   await cdp("Runtime.evaluate", {
-    expression: `window.scrollTo(0, ${Math.min(maxScroll, projectTop + offset)});`,
-  });
-  await wait(520);
-  await cdp("Runtime.evaluate", {
-    expression: `
-      (() => {
-        const shaderCard = [...document.querySelectorAll('.work-card, .mobile-work')]
-          .find((item) => /shader\\.irop\\.one/i.test(item.textContent || ''));
-        shaderCard?.scrollIntoView({ block: 'center', inline: 'center' });
-      })()
-    `,
+    expression: `document.getElementById("work-shader")?.scrollIntoView({ block: "start", behavior: "instant" });`,
   });
   await wait(520);
   rect = await getVisibleShaderRect();
